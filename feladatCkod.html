@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Kód és Futási Eredmény</title>
+    <link rel="stylesheet" href="feladatCformaz.css">
+    <style>
+      
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #444;
+        }
+        .screenshot {
+            max-width: 100%;
+            border: 2px solid #333;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Algoritmus Implementáció</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="feladatA.html">feladatA</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>C# Forráskód: Javított beillesztéses rendezés</h2>
+            <p>Az alábbi kód 15 véletlenszerű filmhosszat generál, majd bináris kereséssel optimalizált beillesztéses rendezéssel rendezi őket:</p>
+            
+            <pre><code>
+using System;
+
+class Program {
+    static void Main() {
+        Random rnd = new Random();
+        int[] filmek = new int[15];
+
+        for (int i = 0; i < 15; i++) {
+            filmek[i] = rnd.Next(60, 241);
+        }
+
+        Console.WriteLine("Eredeti sorrend:");
+        Console.WriteLine(string.Join(", ", filmek));
+
+        for (int i = 1; i < filmek.Length; i++) {
+            int seged = filmek[i];
+            int bal = 0;
+            int jobb = i - 1;
+
+            while (bal <= jobb) {
+                int kozep = (bal + jobb) / 2;
+                if (seged < filmek[kozep]) 
+                    jobb = kozep - 1;
+                else 
+                    bal = kozep + 1;
+            }
+
+
+            for (int j = i - 1; j >= bal; j--) {
+                filmek[j + 1] = filmek[j];
+            }
+            filmek[bal] = seged;
+        }
+
+        Console.WriteLine("\nRendezett sorrend (javított beillesztéssel):");
+        Console.WriteLine(string.Join(", ", filmek));
+        
+        Console.ReadKey();
+    }
+}
+            </code></pre>
+        </section>
+
+        <section>
+            <h2>Futási képernyő</h2>
+            <p>A program futása során készült konzolablak képe:</p>
+            <div class="div">
+                <img src="futtatas.png" alt="C# Futási képernyő" class="screenshot">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Készítette: Somorjai Barna</p>
+    </footer>
+</body>
+</html>

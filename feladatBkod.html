@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion sort</title>
+    <link rel="stylesheet" href="feladatBformaz.css">
+</head>
+<body>
+    <header>
+        <h1>Kód</h1>
+    </header>
+    <nav>
+            <a href="feladatB.html">Vissza</a> 
+    </nav>
+    <main>
+        <h2>Beillesztéses (beszúrásos) rendezés</h2>
+        <div class="grid">
+        <div class="column1"><img src="console.png"></div>
+
+        <div class="column">
+            internal class Program<br>
+            {<br>
+                static void Main()<br>
+                {<br>
+                    int[] sulyok = new int[12];<br>
+                    Random r = new Random();<br>
+                    for (int i = 0; i < sulyok.Length; i++)<br>
+                    {<br>
+                        sulyok[i] = r.Next(50, 91);<br>
+                    }<br>
+                    Console.WriteLine("Tanulók súlya eredeti sorrendben:");<br>
+                    Kiirat(sulyok);<br>
+                    int s;<br>
+                    for (int i = 1; i < sulyok.Length; i++)<br>
+                    {<br>
+                        int j = i - 1;<br>
+                        while (j >= 0 && sulyok[j] > sulyok[j + 1])<br>
+                        {<br>
+                            s = sulyok[j];  <br>
+                            sulyok[j] = sulyok[j+1];<br>
+                            sulyok[j + 1] = s;<br>
+                            j = j - 1;<br>
+                        }<br>
+                <br>
+                    }<br>
+                    Console.WriteLine("\nTanulók súlya rendezett sorrendben (beillesztéses):");<br>
+                    Kiirat(sulyok);<br>
+                    Console.ReadKey();<br>
+                    }<br>
+                    static void Kiirat(int[] tomb)<br>
+                    {<br>
+                        Console.WriteLine(string.Join(" kg, ", tomb) + " kg");<br>
+                    }<br>
+                }<br>
+
+
+
+        </div>
+        </div>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>

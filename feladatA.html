@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="feladatAformaz.css">
+    <title>Rendezési algoritmusok</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <div class="row">
+                    <div class="col-4">
+                        <h2><a href="feladatB.html" class="navlinkek">Feladat B</a></h2>
+                    </div>
+                    <div class="col-4">
+                        <h2><a href="feladatC.html" class="navlinkek">Feladat C</a></h2>
+                    </div>
+                    <div class="col-4">
+                        <h2><a href="feladatAkod.html" class="navlinkek">Kód</a></h2>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1>Rendezési algoritmusok</h1>
+                </div>
+            </div>
+        </div>
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Csoportosításuk</h2>
+                        <ul>
+                            <li>
+                                Összehasonlító rendezések
+                                <ul>
+                                    <li>Primitív algoritmusok</li>
+                                </ul>
+                            </li>
+                            <li>Összehasonlítás nélküli rendezések</li>
+                        </ul>
+                        <h4>Összehasonlító rendezés</h4>
+                        <p>A rendezett elemek sorrendjét a kiinduló elemek összehasonlításával határozzák meg.</p>
+                        <h4>Primitív algoritmus</h4>
+                        <p>A primitív jelző a kód viszonylagos egyszerűségére utal.</p>
+                        <br>
+                        <h2>Összehasonlító primitív rendezési algoritmusok</h2>
+                        <ul>
+                            <li>egyszerű cserés rendezés/közvetlen kiválasztásos - swap</li>
+                            <li>(javított) beillesztéses rendezés/beszúrásos - insertion</li>
+                            <li>(javított) buborékos  rendezés - bubble</li>
+                            <li>minimum kiválasztásos rendezés - selection</li>
+                        </ul>
+                        <h4>Egyéb Összehasonlító rendezési algoritmusok</h4>
+                        <ul>
+                            <li>közvetlen beszúró</li>
+                            <li>gyors rendezés (quick)</li>
+                            <li>kupac rendezés(heap)</li>
+                            <li>Bozo rendezés (Bozo)</li>
+                            <li>süllyesztő rendezés</li>
+                            <li>shell rendezés</li>
+                            <li>koktél/kétirányú buborékos rendezés</li>
+                            <li>cirkáló rendezés</li>
+                            <li>edény rendezés</li>
+                        </ul>
+                        <h2>Mit kell tudni az összehasonlítás nélküli rendezési algoritmusokról?</h2>
+                        <p>Több tömböt is használni kell és ismerni kell, hogy a rendezendő értékek milyen intervallumba esnek.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>Mitől függ, hogy melyik algoritmust kell használni?</h4>
+                        <p>Attól, hogy az adott feladatban melyiket lehet a leghatékonyabban használni.</p>
+                        <h4>Mitől függ egy adott feladatban a rendezési algoritmus hatékonysága?</h4>
+                        <p>Attól, hogy mennyire gyors a rendezés és mennyire optimális az erőforrás igénye (memória kihasználása).</p>
+                        <h4>Mely tényezők befolyásolják a hatékonyságot?</h4>
+                        <ul>
+                            <li>
+                                kiinduló adatok rendezettsége
+                                <ol>
+                                    <li>rendezettek/legjobb hatékonyság</li>
+                                    <li>majdnem rendezettek</li>
+                                    <li>véletlenszerűek</li>
+                                    <li>teljesen rendezetlenek (csökkenőek)/legroszabb hatékonyság</li>
+                                </ol>
+                                A felsorolt esetekben az egyes algoritmusok különböző számú összehasonlítást, adatmozgást, adatcserét végeznek. Minnél kisebb ezeknek az értéke, annál hatékonyabb a rendezési algoritmus.
+                            </li>
+                            <br>
+                            <li>Eredeti tömbben vagy egy új tömbben alakul-e ki a rendezett sorrend. Algoritmus tárigénye ill. végrehajtási ideje egymás rovására megy. <br>Nagyobb tárigény -> Gyorsabb működés <br>Kisebb tárigény -> Lassabb működés</li>
+                            <br>
+                            <li>algoritmus bonyolultsága<br>Egyszrű algoritmus -> Lassabb működés működés <br>Bonyolult algoritmus -> Gyorsabb működés</li>
+                        </ul>
+                        <h4>Mikor különösen fontos a hatékonyság?</h4>
+                        <p>Nagyon sok adat rendezése / kiemelkedő feledatkör esetén pl. légiirányítás</p>
+                    </div>
+                    <div class="col-12">
+                        <hr>
+                    </div>
+                    <div class="col-12"> 
+                        <h4>Mikor beszélünk helyben rendezésről?</h4>
+                        <p>Ha a rendezett elemek (az eredeti tömb elemeinek cseréjével) a kiinduló tömbben maradnak.</p>
+                        <h4>Mi jellemzi a helyben rendezést?</h4>
+                        <p>Sok mozgatással, csrével jár -> végrehajtási idő magas</p>
+                        <p>Akkor csökkenthető ez, ha a rendezett elemek tárolására külön tömböt alkalmazunk.</p>
+                        <h4>Mit jelent rendezés során a lépésszám?</h4>
+                        <p>Hány lépést (összehasonlítást ill. cserét) kell végrehajtani ahhoz, hogy a rendezett sorrend kialakuljon. Ez határozza meg a rendezés gyorsaságát.</p>
+                        <h4>Mikor beszélünk adaptív rendezésről?</h4>
+                        <p>Ha az összehasonlítások száma függ a kiiduló adatok rendezettségének mértékétől.</p>
+                        <h4>Melyik nem adaptív rendezési algoritmus?</h4>
+                        <p>Például: egyszerű cserés rendezés <br>Összehasonlítások száma mindig: n*(n-1)/2</p>
+                        <h4>Melyik adaptív rendezési algoritmus?</h4>
+                        <p>Például: beillesztéses rendezés <br>Ha eleve rendezett a tömb: n-1 összehasonlítás után veszi észre a rendezettséget <br>Ha az elemek kiinduláskor fordított sorrendben vannak: n*(n-1)/2</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Készítette: Fábián Barna 12.D</p>
+    </footer>
+    
+</body>
+</html>

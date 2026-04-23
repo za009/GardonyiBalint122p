@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(Javított) Beillesztéses Rendezés</title>
+    <link rel="stylesheet" href="feladatCformaz.css">
+</head>
+<body>
+    <header>
+        <h1>Algoritmusok: Rendezések</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="feladatA.html">feladat A</a></li>
+            <li><a href="feladatCkod.html">Feladat C C#</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="alapelv">
+            <h2>(Javított) Beillesztéses Rendezés</h2>
+            <div class="content">
+                <p>A 2. elemtől kezdve minden elemet egy segédváltozóba kitéve összehasonlítunk az előző elemekkel.</p>
+                <p>Ha bármelyik előző elem nagyobb akkor az összehasonlítandó elem felülíródik az előző elemmel, különben önmaga marad és befejeződik a hasonlítás</p>
+                <p>Ha már nincs mivel összehasonítanli (nincs több előző elem), akkor az 1. elem felülíródik a segédváltozóba tett összehasonlítandó elemmel.</p>
+                
+                <h3>Miért jobb a felülírás a cserénél?</h3>
+                <ul>
+                    <li>Kevesebb mozgatással oldható meg az algoritmus.</li>
+                </ul>
+                  <h3>Hogy néz ki a javított beillesztéses rendezés algoritmusa? </h3>
+                  <ul>
+                     <img src="FeladatCrendezespelda.png" alt="">
+                    <li>1. elemek, amiket összehasonlítunk az előző elemekkel</li>
+                    <li>2. az aktuális összehasonlítandó elemet kitesszük az újelem segédváltozóba</li>
+                    <li>3. azon elem, amivel hasonlítunk, annak sorszáma mindig 1-el kisebb</li>
+                    <li>4. amíg van mivel összehasonlítani és az előző elem nagyobb, mint a segédváltozóba kitett összehasonlítandó elem</li>
+                    <li>5. a tömbben lévő összehasonlítandó elemet felülírjuk az előző elemmel</li>
+                    <li>6. a következő elem, amivel összehasonlítunk 1-el kisebb sorszámú</li>
+                    <li>7. ha már nincs mivel összehasonlítani (nincs több előző elem), akkor az 1. elemet felülírjuk a segédváltozóba kitett összehasonlítandó elemmel, VAGY ha az előző elem kisebb a segédváltozóba kitett összehasonlítandó elemnél, akkor a tömbben lévő összehasonlítandó elem önmaga marad</li>
+                
+                </ul>
+            </div>
+        </section>
+
+        <section id="hatekony">
+            <h2>Milyen a javított beillesztéses rendezés hatékonysága?</h2>
+            <p>pl.: 10.000 elem esetén</p>
+           <table>
+                    <thead>
+                        <tr>
+                            <th>Paraméter (n = 10.000)</th>
+                            <th>Beillesztéses rendezés</th>
+                            <th>Javított beillesztéses rendezés</th>
+                            <th>Képlet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Helyfoglalás</strong></td>
+                            <td>10.001</td>
+                            <td>10.001</td>
+                            <td>n + 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Min. összehasonlítás</strong></td>
+                            <td>9.999</td>
+                            <td>9.999</td>
+                            <td>n - 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max. összehasonlítás</strong></td>
+                            <td>49.995.000</td>
+                            <td>49.995.000</td>
+                            <td>n * (n - 1) / 2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Min. mozgatás</strong></td>
+                            <td>0</td>
+                            <td>19.998</td>
+                            <td>2 * (n - 1)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max. mozgatás</strong></td>
+                            <td>149.985.000</td>
+                            <td>50.014.998</td>
+                            <td>(2 * (n - 1)) + (n * (n - 1) / 2)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Min. lépésszám</strong></td>
+                            <td>9.999</td>
+                            <td>29.997</td>
+                            <td>(n - 1) + (2 * (n - 1))</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Max. lépésszám</strong></td>
+                            <td>199.980.000</td>
+                            <td>100.009.998</td>
+                            <td>(n * (n - 1) / 2) + ((2 * (n - 1)) + (n * (n - 1) / 2))</td>
+                        </tr>
+                    </tbody>
+                </table>
+        </section>
+    </main>
+
+    <footer>
+        <p> Készítette: Somorjai Barna Zsolt </p>
+    </footer>
+</body>
+</html>
